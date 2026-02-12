@@ -1,0 +1,117 @@
+* {
+  box-sizing: border-box;
+}
+
+.slider {
+  width: 900px;
+  position: relative;
+  margin: 40px auto;
+}
+
+.slider-window {
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.slider-track {
+  display: flex;
+  transition: transform 0.5s;
+}
+
+.slider img {
+  width: 900px;
+  user-select: none;
+}
+
+.slider-btn {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 8%;
+  font-size: 60px;
+  background: rgba(255,255,255,0.5);
+  border: none;
+  cursor: pointer;
+}
+
+.slider-btn.left {
+  left: 0;
+}
+
+.slider-btn.right {
+  right: 0;
+}
+
+.slider-dots {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: white;
+  opacity: 0.4;
+  cursor: pointer;
+}
+
+.dot.active {
+  opacity: 1;
+}
+
+.slider-track img {
+  width: 900px;
+  flex-shrink: 0;
+}
+
+/* Play/Pause кнопка */
+.play-container {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  z-index: 10;
+}
+
+.play-btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  cursor: pointer;
+  background: rgba(255,255,255,0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.play-btn.play .icon {
+  border-left: 12px solid black;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  margin-left: 3px;
+}
+
+.play-btn.pause .icon {
+  width: 12px;
+  height: 14px;
+  position: relative;
+}
+
+.play-btn.pause .icon::before,
+.play-btn.pause .icon::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 5px;
+  height: 100%;
+  background: black;
+}
+
+.play-btn.pause .icon::after {
+  right: 0;
+}
+
